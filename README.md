@@ -31,3 +31,4 @@
 
 #### 3-Frontend
 ###### -> Tailwind CSS
+###### -> Styled Components
