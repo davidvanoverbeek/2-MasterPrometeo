@@ -16,18 +16,15 @@
 ###### -> Part-5
 ###### -> useState
 ###### -> useEffect
-###### -> React Router DOM-1
-###### -> React Router DOM-2
+###### -> React Router DOM (1-2)
 ###### -> Memo
 ###### -> useMemo
 ###### -> useRef
 ###### -> useCallback
 ###### -> useReducer
-###### -> useContext-1
-###### -> useContext-2
-###### -> Custom Hooks-1
-###### -> Custom Hooks-2
-###### -> React Hook From-1
+###### -> useContext (1-2)
+###### -> Custom Hooks (1-2)
+###### -> React Hook From
 
 #### 3-Frontend
 ###### -> Tailwind CSS
@@ -35,3 +32,4 @@
 
 #### 4-FullStack
 ###### -> Markdown
+###### -> React Testing (1-2)
