@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
     avatar: {
       type: String,
       required: false,
-      default: "Añade imagen"
+      default: "https://res.cloudinary.com/jz0ksn1g/image/upload/v1798054214/a1t2vkxikaky7opjc9tq.jpg"
     },
   },
   {
