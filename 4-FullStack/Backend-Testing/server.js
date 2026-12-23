@@ -17,7 +17,7 @@ router.get("/movies/:id", async (req, res, next) => {
     const movie = await movieRepository.getMovieById(id);
     return res.status(200).json({ data: movie });
   } catch (error) {
-    return next(error);
+    return res.status(400).json({ message: "Movie not found" });
   }
 });
 
