@@ -1,12 +1,12 @@
 const mongoose = require("mongoose");
-const statusEnum = require("../utils/enums");
+const { statusEnum } = require("../utils/enums");
 
 const taskSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     date: { type: Date, required: true },
     status: { type: String, default: "pending", enum: statusEnum },
-    user: { type: mongoose.type.objectId, ref: "User", required: true },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   },
   {
     timestamps: true,
