@@ -41,4 +41,19 @@ export const AuthProvider = ({ children }) => {
     setToken(newToken);
     setUser(userData);
   }, []);
+
+  const logout = useCallback(() => {
+    localStorage.removeItem("token");
+    setToken("");
+    setUser(null);
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{ token, user, setUser, login, logout, loadUser }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
+
+export const useAuth = () => useContext(AuthContext);
