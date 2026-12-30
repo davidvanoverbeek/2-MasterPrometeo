@@ -1,27 +1,17 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useState,
   useEffect,
 } from "react";
 
+import { AuthContext } from "./auth";
 import { getMe } from "../services/api";
 
-const AuthContext = createContext();
-
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(localStorage.getItem("token") || "");
+  const [token, setToken] = useState(localStorage.getItem("token") || null);
   const [user, setUser] = useState(null);
 
-  const loadUser = useCallback(async () => {
-    if (!token) {
-      setUser(null);
-      return;
-    }
-
-    const res = await getMe(token);
-
+  const applyUserResponse = useCallback((res) => {
     if (res.error) {
       localStorage.removeItem("token");
       setToken("");
@@ -30,11 +20,33 @@ export const AuthProvider = ({ children }) => {
     }
 
     setUser(res);
-  }, [token]);
+  }, []);
+
+  const loadUser = useCallback(async () => {
+    if (!token) {
+      return;
+    }
+
+    const res = await getMe(token);
+    applyUserResponse(res);
+  }, [token, applyUserResponse]);
 
   useEffect(() => {
-    loadUser();
-  }, [loadUser]);
+    if (!token) {
+      return;
+    }
+
+    let isCurrent = true;
+    getMe(token).then((res) => {
+      if (isCurrent) {
+        applyUserResponse(res);
+      }
+    });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [token, applyUserResponse]);
 
   const login = useCallback((newToken, userData) => {
     localStorage.setItem("token", newToken);
@@ -55,5 +67,3 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
-
-export const useAuth = () => useContext(AuthContext);

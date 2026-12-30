@@ -1,22 +1,24 @@
-import "./index.css"
+import "./index.css";
 import Layout from "./components/Layout";
+import { Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "./context/auth";
+import Navbar from "./components/Navbar";
 
 const App = () => {
+  const { token, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <Layout>
-      <h1 className="text-lg">Hola</h1>
-      <h2 className="text-md">Adios</h2>
-      <p className="text-sm">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias
-        aspernatur corporis facere voluptate perspiciatis odio nesciunt dicta
-        nemo laboriosam quam praesentium mollitia, vitae veritatis sequi
-        cupiditate necessitatibus consequuntur fugit ducimus!
-      </p>
-      <img 
-        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr22E5G6xYe5wpcBrjcRi6KEIRl6UgjNuI4sN-WpremTyINqKUNhDGt0gu8bIff7Goeu7rjO3-wJMNRAGAJkWYzcepkkbKgOWMCILVx8yEag&s=10" 
-        alt="Hashbullah" 
-        className="rounded" 
-      />
+      <Navbar token={token} onLogout={handleLogout} />
+      <main className="py-8 sm:py-12">
+        <Outlet />
+      </main>
     </Layout>
   );
 };

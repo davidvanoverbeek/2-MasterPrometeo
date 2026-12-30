@@ -1,7 +1,9 @@
 const Layout = ({ children }) => {
-  return <div className="font-sans text-sm bg-primary text-secondary min-h-screen p-spacing">
-        {children}
-    </div>;
+  return (
+    <div className="min-h-screen bg-primary px-4 py-6 font-sans text-secondary sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl">{children}</div>
+    </div>
+  );
 };
 
 export default Layout;

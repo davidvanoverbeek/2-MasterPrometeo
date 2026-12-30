@@ -5,7 +5,8 @@
 @theme {
   --font-sans: "Noto Sans", sans-serif;
   --font-serif: "Noto Serif", serif;
-  --spacing: 40px;
+  --spacing: 0.25rem;
+  --spacing-spacing: 40px;
   --color-primary: #292a2a;
   --color-secondary: #f6f5f9;
   --color-highlight: #e7474c;
